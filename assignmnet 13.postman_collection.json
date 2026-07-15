@@ -1,0 +1,451 @@
+{
+  "info": {
+    "_postman_id": "fc2b969c-405b-43b3-95ba-b09fbdd5fd95",
+    "name": "assignmnet 13",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "25064023",
+    "_collection_link": "https://go.postman.co/collection/25064023-fc2b969c-405b-43b3-95ba-b09fbdd5fd95?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Check Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/checkHealth",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "checkHealth"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET http://localhost:3000/checkHealth"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Signup",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "type": "text",
+                  "key": "fullName",
+                  "value": "mohamed walid"
+                },
+                {
+                  "type": "text",
+                  "key": "email",
+                  "value": "meric.sitiveni@forliion.com"
+                },
+                {
+                  "type": "text",
+                  "key": "password",
+                  "value": "123456789"
+                },
+                {
+                  "type": "file",
+                  "key": "profileImage",
+                  "src": "file"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/users/signup",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "users",
+                "signup"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST http://localhost:3000/users/signup -F \"username=\" -F \"email=\" -F \"password=\" -F \"profileImage=@file\""
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"meric.sitiveni@forliion.com\",\n \"password\": \"123456789\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/users/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "users",
+                "login"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST http://localhost:3000/users/login -H \"Content-Type: application/json\" -d '{\"email\": \"\", \"password\": \"\"}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"meric.sitiveni@forliion.com\",\n \"otp\": \"738479\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/users/verify-otp",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "users",
+                "verify-otp"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST http://localhost:3000/users/verify-otp -H \"Content-Type: application/json\" -d '{\"email\": \"\", \"otp\": \"\"}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Resend OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"meric.sitiveni@forliion.com\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/users/resend-otp",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "users",
+                "resend-otp"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST http://localhost:3000/users/resend-otp -H \"Content-Type: application/json\" -d '{\"email\": \"\"}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"refreshToken\": \"{{json_web_token_0741}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/users/refresh-token",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "users",
+                "refresh-token"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST http://localhost:3000/users/refresh-token -H \"Content-Type: application/json\" -d '{\"refreshToken\": \"\"}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_056d}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "disabled": false
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/users/profile",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "users",
+                "profile"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET http://localhost:3000/users/profile -H \"Authorization: Bearer {{token}}\""
+          },
+          "response": []
+        },
+        {
+          "name": "Upload Image",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{supabase_service_role_api_key_056d}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "type": "file",
+                  "key": "image",
+                  "src": "file"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/users/upload-image",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "users",
+                "upload-image"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST http://localhost:3000/users/upload-image -H \"Authorization: Bearer {{token}}\" -F \"image=@file\""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Messages",
+      "item": [
+        {
+          "name": "Send Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"content\": \"sara7a \",\n \"image\": \"\",\n \"receiverId\": \"6a5759c8d3eca65a4b396f10\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/messages/send-message",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "messages",
+                "send-message"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST http://localhost:3000/messages/send-message -H \"Content-Type: application/json\" -d '{\"content\": \"\", \"image\": \"\", \"receiverId\": \"\"}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/messages/get-messages?receiverId=6a5759c8d3eca65a4b396f10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "messages",
+                "get-messages"
+              ],
+              "query": [
+                {
+                  "key": "receiverId",
+                  "value": "6a5759c8d3eca65a4b396f10"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"http://localhost:3000/messages/get-messages?receiverId=\""
+          },
+          "response": []
+        },
+        {
+          "name": "Get Message By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/messages/get-message-by-id?messageId=6a575ad702271b4707bdcd49",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "messages",
+                "get-message-by-id"
+              ],
+              "query": [
+                {
+                  "key": "messageId",
+                  "value": "6a575ad702271b4707bdcd49"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"http://localhost:3000/messages/get-message-by-id?messageId=\""
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Message",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/messages/delete-message?messageId=6a575acf02271b4707bdcd47",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "messages",
+                "delete-message"
+              ],
+              "query": [
+                {
+                  "key": "messageId",
+                  "value": "6a575acf02271b4707bdcd47"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE \"http://localhost:3000/messages/delete-message?messageId=\""
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_056d",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_056d",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0741",
+      "secret": true
+    }
+  ]
+}
